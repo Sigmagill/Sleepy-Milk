@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SleepyMilk</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <div class="nav-logo">Sleepy<span>Milk</span>
+            <div class="nav-logo-dot"></div>
+        </div>
+        <div class="nav-links">
+            <a href="#product">Produk</a>
+            <a href="#testimonial">Review</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#how">Cara Kerja</a>
+        </div>
+        <a href="#" class="nav-cta magnetic" onclick="showSoldOut()">
+            <span>🛒 Pesan Sekarang</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-video-wrap" id="heroVideoWrap">
+            <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline poster="">
+                <source src="sleepymilk.mp4" type="video/mp4">
+            </video>
+            <div class="hero-video-overlay"></div>
+        </div>
+        <canvas id="particleCanvas"></canvas>
+        <div class="hero-noise"></div>
+        <div class="video-controls" id="videoControls" style="display:none">
+            <button class="video-ctrl-btn pause-state" id="btnPlayPause" title="Play/Pause"></button>
+            <button class="video-ctrl-btn muted-state" id="btnMute" title="Mute/Unmute"></button>
+        </div>
+
+        <div class="hero-content" id="heroContent">
+            <div class="hero-badge reveal-item">
+                <span class="badge-pulse"></span>
+                Smart Sleep Solution · Est. 2026
+            </div>
+            <h1 class="hero-title reveal-item">
+                Better Sleep<br>Less <em class="text-highlight">Overthinking</em><br>
+                <span class="title-sub">More Energy</span>
+            </h1>
+            <p class="hero-desc reveal-item">
+                SleepyMilk hadir sebagai minuman herbal yang membantu kamu tidur lebih cepat
+                dan meningkatkan kualitas istirahat. Dirancang untuk mahasiswa dan pekerja
+                yang sering kesulitan tidur akibat stres dan aktivitas padat.
+            </p>
+            <div class="hero-btns reveal-item">
+                <a href="#product" class="btn-primary magnetic">
+                    <span>Lihat Produk</span>
+                    <div class="btn-shine"></div>
+                </a>
+                <a href="#how" class="btn-secondary magnetic">Cara Kerja <span class="arrow-anim">→</span></a>
+            </div>
+            <div class="hero-trust reveal-item">
+                <div class="trust-avatars">
+                    <div class="avatar av1">D</div>
+                    <div class="avatar av2">R</div>
+                    <div class="avatar av3">A</div>
+                    <div class="avatar av4">+</div>
+                </div>
+                <div class="trust-text">
+                    <strong>Beberapa pengguna</strong> sudah merasakan rasa dan manfaatnya
+                    <div class="trust-stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phone mockup -->
+        <div class="hero-visual" id="heroVisual">
+            <div class="phone-glow"></div>
+            <div class="phone-wrap">
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="ps-topbar">
+                            <div class="ps-topbar-left">
+                                <div class="ps-status-dot"></div>
+                                <span class="ps-topbar-title">SleepyMilk</span>
+                            </div>
+                            <div class="ps-topbar-icon">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="ps-img-area">
+                            <div class="ps-wave"></div>
+                            <img src="produk.png" alt="Sleepy Milk" class="pc-img-photo">
+                            <div class="ps-sleep-zs">
+                                <span class="z z1">z</span>
+                                <span class="z z2">z</span>
+                                <span class="z z3">Z</span>
+                            </div>
+                        </div>
+                        <div class="ps-bottom">
+                            <div class="ps-dish-name">SleepyMilk Original</div>
+                            <div class="ps-dish-sub">Menenangkan · Membantu Tidur</div>
+                            <div class="ps-sleep-bar">
+                                <div class="ps-sleep-bar-fill"></div>
+                            </div>
+                            <div class="ps-sleep-label">Sleep Quality <span>87%</span></div>
+                            <div class="ps-tags">
+                                <span class="ps-tag">🌿 Natural</span>
+                                <span class="ps-tag">😴 Relaxing</span>
+                                <span class="ps-tag">🌙 Herbal</span>
+                            </div>
+                            <button class="ps-btn">Pesan Sekarang →</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-float-badge badge-left glass-badge">
+                    <div class="badge-icon">😴</div>
+                    <div>
+                        <div class="badge-title">Tidur Lebih Cepat</div>
+                        <div class="badge-sub">-60 menit rata-rata</div>
+                    </div>
+                </div>
+                <div class="phone-float-badge badge-right glass-badge">
+                    <div class="badge-icon">⭐</div>
+                    <div>
+                        <div class="badge-title">4.9 / 5.0</div>
+                        <div class="badge-sub">Rating User</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar" id="statsBar">
+        <div class="stats-noise"></div>
+        <div class="stat">
+            <div class="stat-num" data-count="4">0</div>
+            <div class="stat-num-suffix">+</div>
+            <div class="stat-label">Mahasiswa Fasilkom</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <div class="stat-num" data-count="95">0</div>
+            <div class="stat-num-suffix">%</div>
+            <div class="stat-label">Merasa Lebih Cepat Ngantuk</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <div class="stat-num" data-count="60">0</div>
+            <div class="stat-num-suffix">min</div>
+            <div class="stat-label">Rata-rata Lebih Cepat Tidur</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <div class="stat-num" data-count="4">0</div>
+            <div class="stat-num-suffix">.9★</div>
+            <div class="stat-label">Rating dari User</div>
+        </div>
+    </div>
+
+    <!-- PRODUCT SECTION -->
+    <section class="section product-section" id="product">
+        <div class="section-eyebrow">✦ Produk Kami</div>
+        <div class="product-grid">
+            <div class="product-card hover-tilt">
+                <div class="pc-img">
+                    <div class="pc-img-bg-anim"></div>
+                    <div class="pc-img-ring r1"></div>
+                    <div class="pc-img-ring r2"></div>
+                    <img src="produk.png" alt="Sleepy Milk" class="pc-img-photo">
+                    <div class="pc-img-overlay" onclick="openModal()">
+                        <span>Klik untuk Detail</span>
+                    </div>
+                </div>
+                <div class="pc-body">
+                    <span class="pc-category">✦ SleepyMilk Original</span>
+                    <div class="pc-name">Smart Sleep<br>Solution</div>
+                    <div class="pc-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-num">4.9</span>
+                        <span class="rating-count">(10 ulasan)</span>
+                    </div>
+                    <div class="pc-desc">Minuman herbal premium yang membantu kamu tidur lebih cepat dan bangun lebih
+                        segar setiap pagi.</div>
+                    <div class="pc-price-row">
+                        <div class="pc-price">Rp 12.000</div>
+                        <div class="pc-badge-new">Start From</div>
+                    </div>
+                    <div class="pc-actions">
+                        <button class="pc-btn-detail magnetic" onclick="openModal()">Detail Produk</button>
+                        <a href="#" onclick="showSoldOut();return false;" class="pc-btn-visit magnetic">Beli Sekarang
+                            ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-info-side">
+                <div class="section-label">Kenapa Sleepy Milk?</div>
+                <h2 class="section-title">Fitur yang<br>Membuat <em>Beda</em></h2>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="fi-icon">🌿</div>
+                        <div class="fi-text">
+                            <h4>Herbal & Non-Kafein</h4>
+                            <p>Membantu menenangkan pikiran dan tubuh sebelum tidur. Aman dikonsumsi setiap malam tanpa
+                                ketergantungan.</p>
+                        </div>
+                        <div class="fi-arrow">→</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="fi-icon">🧠</div>
+                        <div class="fi-text">
+                            <h4>Mengurangi Overthinking</h4>
+                            <p>Formula khusus membantu tubuh masuk ke kondisi rileks lebih cepat dan mematikan racing
+                                thoughts.</p>
+                        </div>
+                        <div class="fi-arrow">→</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="fi-icon">📈</div>
+                        <div class="fi-text">
+                            <h4>Data-Driven Product</h4>
+                            <p>Dikembangkan berdasarkan data riil dari beberapa evaluasi dan saran dari user testing.
+                                Setiap batch dioptimalkan dari feedback nyata.</p>
+                        </div>
+                        <div class="fi-arrow">→</div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="fi-icon">🔬</div>
+                        <div class="fi-text">
+                            <h4>Formulasi Terstandar</h4>
+                            <p>Kandungan bahan diukur dengan presisi untuk konsistensi rasa dan manfaat di setiap
+                                sajian.</p>
+                        </div>
+                        <div class="fi-arrow">→</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- INGREDIENTS RIBBON -->
+    <div class="ingredient-ribbon">
+        <div class="ribbon-track">
+            <span>🌸 Chamomile</span>
+            <span>🥛 Susu Segar</span>
+            <span>🍯 Madu Murni</span>
+            <span>🌿 Lavender</span>
+            <span>🌙 Ashwagandha</span>
+            <span>🌱 Valerian Root</span>
+            <span>✨ Magnesium</span>
+            <span>🌸 Chamomile</span>
+            <span>🥛 Susu Segar</span>
+            <span>🍯 Madu Murni</span>
+            <span>🌿 Lavender</span>
+            <span>🌙 Ashwagandha</span>
+            <span>🌱 Valerian Root</span>
+            <span>✨ Magnesium</span>
+        </div>
+    </div>
+
+    <!-- TESTIMONIAL -->
+    <section class="section testimonial-section" id="testimonial">
+        <div class="section-label">Dengarkan kata mereka yang sudah merasakannya</div>
+        <h2 class="section-title">Sudah <em>1 circle Orang</em><br>Merasakan Manfaatnya</h2>
+        <div class="testimonial-grid">
+            <div class="tcard">
+                <div class="tcard-header">
+                    <div class="tcard-avatar" style="background:#4AA898">D</div>
+                    <div>
+                        <div class="tcard-name">Daffa (Machapafa)</div>
+                        <div class="tcard-stars">★★★★★</div>
+                    </div>
+                    <div class="tcard-quote-icon">"</div>
+                </div>
+                <p>"menurut aing rasanya dah oke dan cukup nyaman diminum sebelum tidur. aroma susunya juga lembut dan
+                    tidak terlalu menyengat. tingkat kemanisannya pas, jadi tidak bikin enek. teksturnya creamy tapi
+                    tetap ringan. untuk packaging sudah terlihat clean. mungkin ke depannya bisa ditambahkan lebih
+                    banyak varian rasa. overall produknya sudah bagus 👍"</p>
+                <div class="tcard-tag">✓ Verified Purchase</div>
+            </div>
+            <div class="tcard tcard-featured">
+                <div class="tcard-header">
+                    <div class="tcard-avatar" style="background:#E8A44A">R</div>
+                    <div>
+                        <div class="tcard-name">Rio Ahong (Skenario)</div>
+                        <div class="tcard-stars">★★★★★</div>
+                    </div>
+                    <div class="tcard-quote-icon">"</div>
+                </div>
+                <p>"Rasanya enak cuman bagi yang suka manis mungkin bisa ditambahin manisnya. Susunya kerasa banget dan
+                    setelah minum efek relaxnya kerasa enak, kerasa ngantuk juga. Mungkin bisa ditambahin rasa-rasa biar
+                    lebih asik dikit!"</p>
+                <div class="tcard-tag">✓ Verified Purchase · Repeat Buyer</div>
+            </div>
+            <div class="tcard tcard-featured">
+                <div class="tcard-header">
+                    <div class="tcard-avatar" style="background:#E8A44A">R</div>
+                    <div>
+                        <div class="tcard-name">Rio Ahong (Skenario)</div>
+                        <div class="tcard-stars">★★★★★</div>
+                    </div>
+                    <div class="tcard-quote-icon">"</div>
+                </div>
+                <p>"Rasanya enak cuman bagi yang suka manis mungkin bisa ditambahin manisnya. Susunya kerasa banget dan
+                    setelah minum efek relaxnya kerasa enak, kerasa ngantuk juga. Mungkin bisa ditambahin rasa-rasa biar
+                    lebih asik dikit!"</p>
+                <div class="tcard-tag">✓ Verified Purchase · Repeat Buyer</div>
+            </div>
+            <div class="tcard">
+                <div class="tcard-header">
+                    <div class="tcard-avatar" style="background:#2D7A6E">A</div>
+                    <div>
+                        <div class="tcard-name">Adjas Matcha Latte</div>
+                        <div class="tcard-stars">★★★★☆</div>
+                    </div>
+                    <div class="tcard-quote-icon">"</div>
+                </div>
+                <p>"Rasanya enak dan susunya terasa creamy, tapi menurut saya tingkat kemanisannya masih sedikit kurang.
+                    Kalau ditambah sedikit manis lagi mungkin bakal lebih balance dan lebih nagih diminum malam hari.
+                    Aroma dan aftertastenya udah nyaman, overall tetap enak buat dinikmati."</p>
+                <div class="tcard-tag">✓ Verified Purchase</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEEDBACK SECTION -->
+    <section class="section feedback-section" id="feedback">
+        <div class="feedback-grid">
+            <div class="fb-form-side">
+                <div class="section-label">Suara Kamu Penting</div>
+                <h2 class="section-title">Kasih<br><em>Feedback</em> Kamu</h2>
+                <p class="fb-sub">Setiap feedback langsung kami gunakan untuk meningkatkan kualitas SleepyMilk.</p>
+                <form class="fb-form" id="feedbackForm" onsubmit="submitFeedback(event)">
+                    <div class="fb-field">
+                        <label>Nama Kamu <span class="req">*</span></label>
+                        <input type="text" id="fb-nama" placeholder="Misal: Rizky, 22th" required>
+                    </div>
+                    <div class="fb-field">
+                        <label>Email <span class="opt">(opsional)</span></label>
+                        <input type="email" id="fb-email" placeholder="email@kamu.com">
+                    </div>
+                    <div class="fb-field">
+                        <label>Rating <span class="req">*</span></label>
+                        <div class="star-selector" id="starSelector">
+                            <span class="star" data-val="1">★</span>
+                            <span class="star" data-val="2">★</span>
+                            <span class="star" data-val="3">★</span>
+                            <span class="star" data-val="4">★</span>
+                            <span class="star" data-val="5">★</span>
+                        </div>
+                        <div class="star-label" id="starLabel">Pilih rating...</div>
+                        <input type="hidden" id="fb-rating" value="0">
+                    </div>
+                    <div class="fb-field">
+                        <label>Cerita Pengalamanmu <span class="req">*</span></label>
+                        <textarea id="fb-pesan"
+                            placeholder="Gimana rasanya setelah minum SleepyMilk? Ceritain di sini..." rows="4"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="fb-submit" id="fbSubmitBtn">
+                        <span id="fbBtnText">Kirim Feedback</span>
+                        <div class="btn-spinner" id="fbSpinner" style="display:none"></div>
+                    </button>
+                    <div class="fb-success" id="fbSuccess" style="display:none">
+                        Thank you very much! Feedback kamu sudah masuk dan akan kami review.
+                    </div>
+                    <div class="fb-error" id="fbError" style="display:none"></div>
+                </form>
+            </div>
+            <div class="fb-display-side">
+                <div class="fb-display-header">
+                    <span class="fb-live-dot"></span> Live Feedback Terbaru
+                </div>
+                <div class="fb-cards" id="feedbackCards">
+                    <div class="fb-loading">
+                        <div class="fb-spinner-ring"></div>
+                        <span>Memuat feedback...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how-section" id="how">
+        <div class="how-noise"></div>
+        <div class="section-label">Cara Kerja</div>
+        <h2 class="section-title" style="color:#fff;">Mulai dalam<br><em style="color:var(--accent)">4 Langkah
+                Mudah</em></h2>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-num">01</div>
+                <div class="step-icon">🛒</div>
+                <h3>Pesan Produk</h3>
+                <p>Pilih varian SleepyMilk sesuai preferensimu. Tersedia berbagai pilihan rasa dan paket bundling.</p>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <div class="step-icon">🌙</div>
+                <h3>Konsumsi Malam</h3>
+                <p>Minum 120 menit sebelum tidur. Biarkan formula herbal bekerja menenangkan sistem sarafmu.</p>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <div class="step-icon">💤</div>
+                <h3>Tidur Lebih Nyenyak</h3>
+                <p>Rasakan perbedaannya — tertidur lebih cepat, tidur lebih dalam, bangun lebih segar.</p>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step">
+                <div class="step-num">04</div>
+                <div class="step-icon">📝</div>
+                <h3>Beri Feedback</h3>
+                <p>Masukanmu digunakan langsung untuk meningkatkan formulasi dan kualitas produk.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-noise"></div>
+        <div class="cta-blob b1"></div>
+        <div class="cta-blob b2"></div>
+        <div class="cta-inner">
+            <div class="cta-badge">🌙 Mulai Malam Ini</div>
+            <h2 class="section-title">Siap Tidur<br>Lebih <em>Nyenyak?</em></h2>
+            <p class="section-desc">Bergabung bersama pengguna yang sudah merasakan rasa dan manfaat
+                SleepyMilk.<br>Pesan sekarang, rasakan malam ini.</p>
+            <a href="#product" class="cta-btn magnetic">
+                <span>Lihat Produk 👆</span>
+                <div class="btn-shine"></div>
+            </a>
+            <div class="cta-guarantees">
+                <span>✓ Herbal & Aman</span>
+                <span>✓ Sudah Teruji secara klimis</span>
+                <span>✓ Free Ongkir Area Kampus</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">Sleepy<span>Milk</span></div>
+                <p>Smart Sleep Solution untuk generasi yang too busy to rest.</p>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/sleepy_milk_/" target="_blank" rel="noopener noreferrer"
+                        class="social-btn">ig</a>
+                    <a href="#" class="social-btn">tt</a>
+                    <a href="#" class="social-btn">wa</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="fl-col">
+                    <h5>Produk</h5>
+                    <a href="#">SleepyMilk Original</a>
+                    <a href="#">SleepyMilk Lite</a>
+                    <a href="#">Bundle Pack</a>
+                </div>
+                <div class="fl-col">
+                    <h5>Info</h5>
+                    <a href="#">Cara Kerja</a>
+                    <a href="#">Ingredients</a>
+                    <a href="#">FAQ</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2026 MKWU · SleepyMilk · All rights reserved by NumpakTya</div>
+            <div class="footer-copy">Made with 🌙 in Fasilkom</div>
+        </div>
+    </footer>
+
+    <!-- ORDER MODAL — 2 STEP  -->
+    <div class="modal-overlay" id="orderOverlay" onclick="closeOrderModal(event)">
+        <div class="modal order-modal" id="orderModal">
+            <button class="modal-close" onclick="closeOrderModal(null,true)">✕</button>
+            <span class="modal-badge">Form Pembayaran</span>
+            <h2>Pesan<br><em>SleepyMilk</em></h2>
+
+            <form id="orderForm" onsubmit="submitOrder(event)">
+
+                <!-- ── STEP 1: Data Diri & Produk ── -->
+                <div class="order-step" id="step1">
+                    <div class="order-step-label">Step 1 dari 2 · Data Pemesanan</div>
+                    <div class="order-form-grid">
+
+                        <div class="fb-field">
+                            <label>Nama Kamu<span class="req">*</span></label>
+                            <input type="text" id="ord-nama" placeholder="Contoh Raihansky" required>
+                        </div>
+
+                        <div class="fb-field">
+                            <label>Nomor WhatsApp <span class="req">*</span></label>
+                            <input type="tel" id="ord-wa" placeholder="08xxx" required>
+                        </div>
+
+                        <div class="fb-field">
+                            <label>Email Anda<span class="opt">(opsional)</span></label>
+                            <input type="email" id="ord-email" placeholder="raihan@gmail.jr">
+                        </div>
+
+                        <div class="fb-field">
+                            <label>Pilih Varian <span class="req">*</span></label>
+                            <select id="ord-produk" required onchange="updateOrderTotal()">
+                                <option value="" disabled selected>Pilih varian</option>
+                                <option value="SleepyMilk Original (Rp 18.000)">Original — Rp 12.000</option>
+                                <option value="SleepyMilk Original (Rp 18.000)">Coklat — Rp 14.000</option>
+                                <option value="SleepyMilk Original (Rp 18.000)">Stroberi — Rp 14.000</option>
+                            </select>
+                        </div>
+
+                        <div class="fb-field">
+                            <label>Jumlah <span class="req">*</span></label>
+                            <div class="qty-control">
+                                <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+                                <input type="number" id="ord-jumlah" value="1" min="1" max="50" readonly>
+                                <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+                            </div>
+                        </div>
+
+                        <div class="fb-field order-full-width">
+                            <label>Alamat Pengiriman/Pickup<span class="req">*</span></label>
+                            <textarea id="ord-alamat" placeholder="Jalan Kalimantan 1, Pickup...." rows="3"
+                                required></textarea>
+                        </div>
+
+                        <div class="fb-field order-full-width">
+                            <label>Catatan <span class="opt">(opsional)</span></label>
+                            <textarea id="ord-catatan" placeholder="Misal: susunya dingin"
+                                rows="2"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="order-total-row" id="orderTotalRow" style="display:none">
+                        <span>Total Pembayaran</span>
+                        <span class="order-total-price" id="orderTotalPrice">—</span>
+                    </div>
+
+                    <button type="button" class="fb-submit" onclick="goToStep2()">
+                        Lanjut ke Pembayaran →
+                    </button>
+                </div>
+                <!-- ── END STEP 1 ── -->
+
+                <!-- ── STEP 2: Metode Pembayaran ── -->
+                <div class="order-step" id="step2" style="display:none">
+                    <div class="order-step-label">Step 2 dari 2 · Metode Pembayaran</div>
+
+                    <div class="order-summary" id="orderSummary"></div>
+
+                    <div class="pay-method-tabs">
+                        <button type="button" class="pay-tab active" id="tabQris" onclick="switchPayMethod('qris')">
+                            <span class="pay-tab-icon"></span>
+                            <span>QRIS</span>
+                        </button>
+                        <button type="button" class="pay-tab" id="tabCod" onclick="switchPayMethod('cod')">
+                            <span class="pay-tab-icon"></span>
+                            <span>COD</span>
+                        </button>
+                    </div>
+
+                    <!-- QRIS Section -->
+                    <div class="pay-section" id="payQris">
+                        <div class="qris-card">
+                            <div class="qris-header">
+                                <span class="qris-badge">QRIS · SleepyMilk</span>
+                                <div class="qris-amount" id="qrisAmount">—</div>
+                            </div>
+                            <div class="qris-img-wrap">
+                                <img src="qris.jpeg" alt="QRIS SleepyMilk" class="qris-img" id="qrisImg"
+                                    onerror="this.style.display='none';document.getElementById('qrisPlaceholder').style.display='flex'">
+                                <div class="qris-placeholder" id="qrisPlaceholder">
+                                    <div class="qris-placeholder-box">
+                                        <div class="qr-grid"></div>
+                                        <p>Taruh file <strong>qris.jpeg</strong><br>di folder yang sama</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="qris-steps">
+                                <div class="qris-step-item"><span>1</span> Buka aplikasi e-wallet / m-banking</div>
+                                <div class="qris-step-item"><span>2</span> Scan QR di atas</div>
+                                <div class="qris-step-item"><span>3</span> Bayar sesuai total</div>
+                                <div class="qris-step-item"><span>4</span> Upload bukti di bawah</div>
+                            </div>
+                        </div>
+                        <div class="fb-field" style="margin-top:1rem">
+                            <label>Upload Bukti Pembayaran <span class="req">*</span></label>
+                            <div class="upload-area" id="uploadArea"
+                                onclick="document.getElementById('buktiFile').click()">
+                                <input type="file" id="buktiFile" accept="image/*" style="display:none"
+                                    onchange="previewBukti(event)">
+                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                    <div class="upload-icon">📎</div>
+                                    <div class="upload-text">Klik atau drag foto bukti bayar</div>
+                                    <div class="upload-sub">JPG, PNG, max 5MB</div>
+                                </div>
+                                <div class="upload-preview" id="uploadPreview" style="display:none">
+                                    <img id="previewImg" src="" alt="Preview">
+                                    <div class="upload-preview-label">✅ Siap diupload</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COD Section -->
+                    <div class="pay-section" id="payCod" style="display:none">
+                        <div class="cod-card">
+                            <div class="cod-icon">💵</div>
+                            <h3>Cash on Delivery</h3>
+                            <p>Bayar tunai saat produk tiba di tanganmu. Pastikan alamat pengiriman sudah benar.</p>
+                            <div class="cod-rules">
+                                <div class="cod-rule">✓ Siapkan uang pas jika memungkinkan</div>
+                                <div class="cod-rule">✓ Konfirmasi via WhatsApp sebelum pengiriman</div>
+                                <div class="cod-rule">✓ Hanya untuk area Kampus & sekitarnya (maks 5km)</div>
+                            </div>
+                            <div class="cod-amount">
+                                Total COD: <strong id="codAmount">—</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step2-actions">
+                        <button type="button" class="btn-back" onclick="goToStep1()">← Kembali</button>
+                        <button type="submit" class="fb-submit order-submit" id="ordSubmitBtn" style="flex:1">
+                            <span id="ordBtnText">Konfirmasi Pesanan</span>
+                            <div class="btn-spinner" id="ordSpinner" style="display:none"></div>
+                        </button>
+                    </div>
+
+                    <div class="fb-success" id="ordSuccess" style="display:none">
+                        ✅ Pesanan masuk! Kami akan konfirmasi via WhatsApp dalam 1×24 jam.
+                    </div>
+                    <div class="fb-error" id="ordError" style="display:none"></div>
+                </div>
+                <!-- ── END STEP 2 ── -->
+
+            </form>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" id="modal">
+            <button class="modal-close" onclick="closeModal(null, true)">✕</button>
+            <span class="modal-badge">🌙 Smart Sleep Solution</span>
+            <h2>SleepyMilk<br><em>Original Blend</em></h2>
+            <div class="modal-img">
+                <div class="modal-img-ring r1"></div>
+                <div class="modal-img-ring r2"></div>
+                <div class="modal-img-glow"></div>
+                <img src="produk.png" alt="Sleepy Milk" class="pc-img-photo">
+            </div>
+            <div class="modal-stats-row">
+                <div class="modal-stat">
+                    <div class="ms-num">60min</div>
+                    <div class="ms-label">Lebih Cepat Tidur</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="ms-num">95%</div>
+                    <div class="ms-label">Merasa Lebih Rileks</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="ms-num">4.9★</div>
+                    <div class="ms-label">Rating User</div>
+                </div>
+            </div>
+            <p><strong>SleepyMilk</strong> adalah minuman herbal yang dirancang untuk membantu kamu tidur lebih cepat
+                dan bangun dengan tubuh yang lebih segar dan siap menghadapi hari.</p>
+            <p>Dikembangkan melalui pendekatan MVP berbasis data dari beberapa user testing, SleepyMilk berfokus pada
+                manfaat nyata — bukan sekadar konsep.</p>
+            <div class="modal-ingredients">
+                <h4>🌿 Kandungan Utama</h4>
+                <div class="ingredient-pills">
+                    <span>Chamomile</span><span>Susu Segar</span><span>Madu Murni</span>
+                    <span>Lavender</span><span>Ashwagandha</span><span>Valerian Root</span>
+                </div>
+            </div>
+            <div class="modal-features">
+                <span class="modal-tag">🌿 Herbal & Natural</span>
+                <span class="modal-tag">😴 Tidur Lebih Cepat</span>
+                <span class="modal-tag">📊 Berbasis Data User</span>
+                <span class="modal-tag">🧠 Simple & Effective</span>
+                <span class="modal-tag">🔁 Terus Ditingkatkan</span>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn-visit magnetic" onclick="closeModal(null,true);showSoldOut()">🛒 Pesan
+                    Sekarang</button>
+                <button class="modal-btn-cancel" onclick="closeModal(null,true)">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase config -->
+    <script>
+        const SUPABASE_URL = 'https://zvipzcuhubyqnobrswom.supabase.co';
+        // ⚠️ GANTI INI dengan ANON key (bukan service_role)!
+        // Supabase → Settings → API → "anon public"
+        const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2aXB6Y3VodWJ5cW5vYnJzd29tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MjY4NzIsImV4cCI6MjA5NDUwMjg3Mn0.LDd6_Y_HHyA0O41otUqk7j6qNmZKltFw9Yn0rcWbbtI';
+    </script>
+    <script src="script.js"></script>
+    <div class="sold-out-banner" id="soldOutBanner">
+  ⏸ Pemesanan sedang ditutup · Pantau <a href="https://www.instagram.com/sleepy_milk_/" target="_blank">@sleepy_milk_</a> untuk info selanjutnya
+</div>
+
+</body>
+
+</html>
